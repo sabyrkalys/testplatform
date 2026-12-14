@@ -1,0 +1,9 @@
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#attemptStatus, #resultAttemptStatus {
+    color: #334155;
+    font-variant-numeric: tabular-nums;
+}

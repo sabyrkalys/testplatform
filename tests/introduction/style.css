@@ -1,0 +1,33 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6f9; color: #172033; font-family: 'Segoe UI', sans-serif; line-height: 1.55; }
+[hidden] { display: none !important; }
+.container { max-width: 860px; margin: 32px auto; padding: 28px; background: white; border-radius: 12px; box-shadow: 0 10px 30px #00000012; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+h1 { font-size: 1.8rem; line-height: 1.25; }
+a { color: #1d4ed8; }
+button { padding: 12px 18px; border: 0; border-radius: 6px; background: #2563eb; color: white; font: inherit; cursor: pointer; }
+button:hover { background: #1e40af; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+#timer { font-size: 1.25rem; font-weight: bold; color: #b91c1c; font-variant-numeric: tabular-nums; white-space: nowrap; }
+progress { display: block; width: 100%; height: 14px; margin-top: 8px; accent-color: #2563eb; }
+#questionMeta { color: #475569; }
+fieldset { padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 16px; font-size: 1.15rem; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.option { display: flex; align-items: baseline; gap: 10px; padding: 12px; margin: 10px 0; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+.option:has(input:checked) { border-color: #2563eb; background: #eff6ff; }
+.option:focus-within { outline: 2px solid #2563eb; outline-offset: 2px; }
+.option input { flex-shrink: 0; accent-color: #2563eb; }
+.option span, #answerReview li { white-space: pre-wrap; overflow-wrap: anywhere; }
+.navigation { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+#answerStatus { min-height: 1.5em; color: #b91c1c; }
+.result-card { padding: 16px; margin: 16px 0; background: #f1f5f9; border-radius: 8px; }
+summary { cursor: pointer; padding: 12px 0; }
+#answerReview { padding-left: 24px; }
+#answerReview li { margin: 18px 0; padding: 12px; background: #f8fafc; border-radius: 8px; }
+@media (max-width: 600px) {
+    .container { margin: 0; padding: 20px 16px; border-radius: 0; }
+    header { align-items: flex-start; }
+    h1 { font-size: 1.4rem; }
+    button { min-height: 44px; }
+}

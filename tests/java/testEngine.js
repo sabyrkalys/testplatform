@@ -7,7 +7,21 @@ let timeLeft = 1800;
 let topicStats = {};
 let answersLog = [];
 
-function startTest() {
+const attemptLimit = AttemptLimit.attach("java", {
+    buttons: [document.getElementById("startButton"), document.getElementById("restartButton")],
+    statuses: [document.getElementById("attemptStatus"), document.getElementById("resultAttemptStatus")]
+});
+
+async function startTest() {
+    if (!await attemptLimit.begin()) return;
+    clearInterval(timerInterval);
+    currentIndex = 0;
+    totalScore = 0;
+    timeLeft = 1800;
+    topicStats = {};
+    answersLog = [];
+    document.getElementById("timer").textContent = "30:00";
+    document.getElementById("resultScreen").classList.add("hidden");
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("testScreen").classList.remove("hidden");
 
