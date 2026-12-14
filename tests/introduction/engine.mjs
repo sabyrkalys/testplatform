@@ -1,5 +1,5 @@
 export const QUESTIONS_PER_ATTEMPT = 40;
-export const TIME_LIMIT_SECONDS = 1800;
+export const TIME_LIMIT_SECONDS = 3000;
 export const BANK_SIZE = 300;
 
 export function validateBank(bank) {

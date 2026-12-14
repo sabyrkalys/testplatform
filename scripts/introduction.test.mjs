@@ -107,5 +107,5 @@ test('Пороговые оценки совпадают с описанием �
     assert.equal(getGrade(69), 'Удовлетворительно');
     assert.equal(getGrade(50), 'Удовлетворительно');
     assert.equal(getGrade(49), 'Неудовлетворительно');
-    assert.equal(TIME_LIMIT_SECONDS, 1800);
+    assert.equal(TIME_LIMIT_SECONDS, 3000);
 });
