@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Введение в специальность — тестирование</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main class="container">
+    <a href="../../index.html">← Все тесты</a>
+    <header>
+        <h1>Введение в специальность</h1>
+        <div id="timer" hidden aria-label="Осталось времени">50:00</div>
+    </header>
+
+    <section id="startScreen" aria-labelledby="startTitle">
+        <h2 id="startTitle">Проверка знаний</h2>
+        <p>40 случайных вопросов из банка в 300. В каждом вопросе один правильный ответ.</p>
+        <p>Время — 50 минут. Порядок вопросов и ответов меняется при каждой попытке.
+            К предыдущим вопросам можно возвращаться до завершения теста.</p>
+        <p>Повторная попытка — через час после начала предыдущей в этом браузере.
+            Обновление страницы не отменяет ожидание.</p>
+        <p>Темы: информационные системы, программирование и алгоритмы, трансляторы,
+            HTML, Pascal и основы профессии.</p>
+        <p>За правильный ответ начисляется от 1 до 3 баллов в зависимости от сложности.
+            Оценка зависит от процента набранных баллов: от 85% — «Отлично»,
+            от 70% — «Хорошо», от 50% — «Удовлетворительно».</p>
+        <p id="loadStatus" role="status">Загрузка вопросов…</p>
+        <p id="attemptStatus" role="timer" aria-live="off"></p>
+        <button id="startButton" disabled type="button">Начать тест</button>
+        <button id="retryLoadButton" hidden type="button">Повторить загрузку</button>
+    </section>
+
+    <section id="testScreen" hidden aria-label="Вопросы теста">
+        <div class="progress-wrapper">
+            <label id="progressText" for="progress">Вопрос 1 из 40</label>
+            <progress id="progress" max="40" value="0"></progress>
+            <p id="answeredText" aria-live="polite"></p>
+        </div>
+        <form id="answerForm">
+            <p id="questionMeta"></p>
+            <fieldset id="questionContainer"></fieldset>
+            <p id="answerStatus" role="status"></p>
+            <div class="navigation">
+                <button id="previousButton" type="button">Назад</button>
+                <button id="nextButton" type="submit">Далее</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="resultScreen" hidden aria-labelledby="resultTitle">
+        <h2 id="resultTitle" tabindex="-1">Результаты тестирования</h2>
+        <p id="finishReason"></p>
+        <div id="score"></div>
+        <h3>Результаты по темам</h3>
+        <ul id="topicReport"></ul>
+        <p id="saveStatus" role="status"></p>
+        <p id="resultAttemptStatus" role="timer" aria-live="off"></p>
+        <div class="navigation">
+            <button id="exportButton" type="button">Скачать результат JSON</button>
+            <button id="restartButton" type="button">Пройти ещё раз</button>
+        </div>
+        <details>
+            <summary>Разбор ответов</summary>
+            <ol id="answerReview"></ol>
+        </details>
+    </section>
+</main>
+</body>
+</html>

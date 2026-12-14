@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Java Knowledge Test</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../assets/attempt-limit.css">
 </head>
 <body>
 
@@ -14,7 +15,9 @@
     </header>
 
     <div id="startScreen">
-        <button onclick="startTest()">Начать тест</button>
+        <p>Повторная попытка — через час после начала предыдущей в этом браузере. Обновление страницы не отменяет ожидание.</p>
+        <p id="attemptStatus" role="timer" aria-live="off"></p>
+        <button id="startButton" onclick="startTest()" disabled>Начать тест</button>
     </div>
 
     <div id="testScreen" class="hidden">
@@ -37,10 +40,13 @@
         <h2>Результаты тестирования</h2>
         <div id="score"></div>
         <button onclick="exportResult()">Экспорт результата</button>
+        <p id="resultAttemptStatus" role="timer" aria-live="off"></p>
+        <button id="restartButton" onclick="startTest()" disabled>Пройти ещё раз</button>
     </div>
 </div>
 
 <script src="questions.js"></script>
+<script src="../../assets/attempt-limit.js"></script>
 <script src="testEngine.js"></script>
 
 </body>
