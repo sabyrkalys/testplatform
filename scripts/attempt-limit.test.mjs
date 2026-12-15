@@ -32,7 +32,7 @@ test('Одна попытка в час, срок хранится после с
 
 test('Ограничение независимо для разных тестов', async () => {
     const storage = memoryStorage();
-    for (const testId of ['java', 'csharp', 'introduction']) {
+    for (const testId of ['java', 'csharp', 'introduction', 'it-basics']) {
         const limiter = createLimiter({ testId, storage, now: () => 500, locks: null });
         assert.equal(await limiter.begin(), true);
         assert.equal(await limiter.begin(), false);
