@@ -14,7 +14,7 @@ test('200 вопросов охватывают все 29 тем и 11 прак�
     validateBank(bank);
     assert.equal(BANK_SIZE, 200);
     assert.equal(QUESTIONS_PER_ATTEMPT, 40);
-    assert.equal(TIME_LIMIT_SECONDS, 50 * 60);
+    assert.equal(TIME_LIMIT_SECONDS, 30 * 60);
     assert.deepEqual(bank.map(q => q.id), Array.from({ length: 200 }, (_, i) => `it-${String(i + 1).padStart(3, '0')}`));
     assert.deepEqual([...new Set(bank.flatMap(q => q.sourceQuestions))].sort((a, b) => a - b), Array.from({ length: 29 }, (_, i) => i + 1));
     assert.deepEqual([...new Set(bank.flatMap(q => q.sourcePractice ?? []))].sort((a, b) => a - b), Array.from({ length: 11 }, (_, i) => i + 1));

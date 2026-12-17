@@ -1,4 +1,5 @@
 import '../../assets/attempt-limit.js';
+import '../../assets/proctor.js';
 import {
     QUESTIONS_PER_ATTEMPT, TIME_LIMIT_SECONDS, validateBank, selectQuestions, gradeAttempt
 } from './engine.mjs';
@@ -18,6 +19,11 @@ const attemptLimit = globalThis.AttemptLimit.attach('it-basics', {
     buttons: [$('startButton'), $('restartButton')],
     statuses: [$('attemptStatus'), $('resultAttemptStatus')],
     ready: () => bank.length >= QUESTIONS_PER_ATTEMPT && !active
+});
+const proctor = globalThis.TestPlatformProctor.attach('it-basics', {
+    getState: () => active ? { questions, answers, currentIndex, startedAt, deadline } : null,
+    onResume: restoreSession,
+    onFail: () => finishTest('left_page')
 });
 
 async function loadBank() {
@@ -43,6 +49,28 @@ function showScreen(id) {
     }
 }
 
+function restoreSession(state) {
+    if (!state || !Array.isArray(state.questions) || !Array.isArray(state.answers) ||
+        !Number.isInteger(state.currentIndex) || !Number.isFinite(state.deadline)) {
+        proctor.finish();
+        return;
+    }
+    questions = state.questions;
+    answers = state.answers;
+    currentIndex = state.currentIndex;
+    startedAt = state.startedAt;
+    deadline = state.deadline;
+    result = null;
+    active = true;
+    attemptLimit.refresh();
+    showScreen('testScreen');
+    $('timer').hidden = false;
+    clearInterval(timerInterval);
+    showQuestion();
+    updateTimer();
+    if (active) timerInterval = setInterval(updateTimer, 1000);
+}
+
 async function startTest() {
     if (active || bank.length < QUESTIONS_PER_ATTEMPT) return;
     if (!await attemptLimit.begin()) return;
@@ -55,6 +83,7 @@ async function startTest() {
     deadline = Date.now() + TIME_LIMIT_SECONDS * 1000;
     active = true;
     attemptLimit.refresh();
+    proctor.start();
     showScreen('testScreen');
     $('timer').hidden = false;
     showQuestion();
@@ -85,6 +114,7 @@ function showQuestion() {
                 return;
             }
             answers[currentIndex] = index;
+            proctor.save();
             $('answerStatus').textContent = '';
             updateProgress();
         });
@@ -125,6 +155,7 @@ function nextQuestion(event) {
         finishTest('completed');
     } else {
         currentIndex++;
+        proctor.save();
         showQuestion();
     }
 }
@@ -145,18 +176,29 @@ function paragraph(parent, text) {
 function finishTest(reason) {
     if (!active) return;
     active = false;
+    proctor.finish();
     attemptLimit.refresh();
     clearInterval(timerInterval);
     const finishedAt = new Date().toISOString();
     result = {
         test: 'it-basics', title: 'Основы информационных технологий',
         startedAt, finishedAt, reason, timeLimitSeconds: TIME_LIMIT_SECONDS,
+        warnings: proctor.warningCount(),
         ...gradeAttempt(questions, answers)
     };
+    if (reason === 'left_page') {
+        result.score = 0;
+        result.percent = 0;
+        result.grade = 'Неудовлетворительно';
+        result.violation = true;
+    }
     showScreen('resultScreen');
     $('timer').hidden = true;
     $('finishReason').textContent = reason === 'timeout'
-        ? 'Время истекло. Неотвеченные вопросы учтены как неверные.' : 'Тест завершён.';
+        ? 'Время истекло. Неотвеченные вопросы учтены как неверные.'
+        : reason === 'left_page'
+            ? 'Тест завершён из-за ухода со страницы. Баллы обнулены, оценка — «Неудовлетворительно».'
+            : 'Тест завершён.';
     const score = $('score');
     score.replaceChildren();
     score.className = 'result-card';
@@ -209,6 +251,7 @@ $('previousButton').addEventListener('click', () => {
     if (!active || currentIndex === 0) return;
     if (Date.now() >= deadline) return finishTest('timeout');
     currentIndex--;
+    proctor.save();
     showQuestion();
 });
 $('exportButton').addEventListener('click', exportResult);

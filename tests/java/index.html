@@ -16,6 +16,7 @@
 
     <div id="startScreen">
         <p>Повторная попытка — через час после начала предыдущей в этом браузере. Обновление страницы не отменяет ожидание.</p>
+        <p>Уход со страницы (переключение вкладки или окна, перезагрузка) фиксируется. После двух предупреждений третий уход завершает тест с оценкой «Неудовлетворительно» и обнуляет баллы.</p>
         <p id="attemptStatus" role="timer" aria-live="off"></p>
         <button id="startButton" onclick="startTest()" disabled>Начать тест</button>
     </div>
@@ -47,6 +48,7 @@
 
 <script src="questions.js"></script>
 <script src="../../assets/attempt-limit.js"></script>
+<script src="../../assets/proctor.js"></script>
 <script src="testEngine.js"></script>
 
 </body>
