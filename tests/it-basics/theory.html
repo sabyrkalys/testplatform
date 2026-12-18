@@ -24,18 +24,16 @@
     </header>
 
     <section aria-labelledby="introTitle">
-        <h2 id="introTitle">Рандомайзер вопросов</h2>
+        <h2 id="introTitle">Опрос теории</h2>
         <p>Теоретические вопросы из части 1 экзаменационного перечня дисциплины
-            «Основы информационных технологий». Вопросы выпадают случайно, без повторов,
-            пока не закончится круг из 29 вопросов; затем колода перемешивается заново.</p>
+            «Основы информационных технологий». Нажмите кнопку — выпадет один случайный
+            вопрос. Вытянуть вопрос можно один раз; чтобы начать заново, обновите страницу.</p>
         <p id="loadStatus" role="status">Загрузка вопросов…</p>
         <button id="retryLoadButton" hidden type="button">Повторить загрузку</button>
 
         <div class="controls">
             <button id="drawButton" disabled type="button">Вытянуть случайный вопрос</button>
-            <button id="resetButton" class="secondary" hidden type="button">Начать круг заново</button>
         </div>
-        <p id="remainingStatus" class="status-line" aria-live="polite"></p>
         <p id="actionStatus" role="status"></p>
     </section>
 
@@ -43,11 +41,6 @@
         <h2 id="resultTitle" tabindex="-1">Выпавший вопрос</h2>
         <div id="result"></div>
     </section>
-
-    <details id="historyBox" hidden>
-        <summary id="historySummary">История вытянутых вопросов</summary>
-        <ol id="historyList"></ol>
-    </details>
 </main>
 </body>
 </html>

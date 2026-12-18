@@ -1,25 +1,11 @@
-import {
-    THEORY_BANK_SIZE, validateTheoryBank, createTheoryRandomizer
-} from './randomizer.mjs';
+import { validateTheoryBank, createTheoryRandomizer } from './randomizer.mjs';
 
 const $ = id => document.getElementById(id);
 let randomizer = null;
-let history = [];
-
-function updateCounters() {
-    if (!randomizer) return;
-    $('remainingStatus').textContent =
-        `Осталось в текущем круге: ${randomizer.remaining()} из ${THEORY_BANK_SIZE}. ` +
-        `Всего вытянуто: ${randomizer.drawnCount()}.`;
-    $('resetButton').hidden = randomizer.drawnCount() === 0;
-}
-
-function setControlsDisabled(disabled) {
-    $('drawButton').disabled = disabled;
-}
+let drawn = false;
 
 async function loadBank() {
-    setControlsDisabled(true);
+    $('drawButton').disabled = true;
     $('retryLoadButton').hidden = true;
     $('loadStatus').textContent = 'Загрузка вопросов…';
     try {
@@ -27,10 +13,8 @@ async function loadBank() {
         if (!response.ok) throw new Error('Вопросы недоступны.');
         const bank = validateTheoryBank(await response.json());
         randomizer = createTheoryRandomizer(bank);
-        history = [];
         $('loadStatus').textContent = `Банк готов: ${bank.length} теоретических вопросов.`;
-        setControlsDisabled(false);
-        updateCounters();
+        $('drawButton').disabled = drawn;
     } catch (error) {
         console.error('Ошибка загрузки теоретических вопросов:', error);
         $('loadStatus').textContent = 'Не удалось загрузить вопросы. Проверьте подключение и повторите загрузку.';
@@ -38,67 +22,31 @@ async function loadBank() {
     }
 }
 
-function renderResult(items) {
+function renderResult(item) {
     const result = $('result');
     result.replaceChildren();
-    for (const item of items) {
-        const card = document.createElement('article');
-        card.className = 'question-card';
-        const heading = document.createElement('h3');
-        heading.textContent = `Вопрос № ${item.number}`;
-        const text = document.createElement('p');
-        text.textContent = item.question;
-        card.append(heading, text);
-        result.append(card);
-    }
-    $('resultTitle').textContent = 'Выпавший вопрос';
+    const card = document.createElement('article');
+    card.className = 'question-card';
+    const heading = document.createElement('h3');
+    heading.textContent = `Вопрос № ${item.number}`;
+    const text = document.createElement('p');
+    text.textContent = item.question;
+    card.append(heading, text);
+    result.append(card);
     $('resultSection').hidden = false;
     $('resultTitle').focus();
 }
 
-function renderHistory() {
-    const list = $('historyList');
-    list.replaceChildren();
-    for (const item of history) {
-        const li = document.createElement('li');
-        const number = document.createElement('span');
-        number.className = 'history-number';
-        number.textContent = `№ ${item.number}.`;
-        li.append(number, document.createTextNode(item.question));
-        list.append(li);
-    }
-    $('historySummary').textContent = `История вытянутых вопросов (${history.length})`;
-    $('historyBox').hidden = history.length === 0;
-}
-
-function drawQuestions() {
-    if (!randomizer) return;
-    const remainingBefore = randomizer.remaining();
+function drawQuestion() {
+    if (!randomizer || drawn) return;
+    drawn = true;
     const [item] = randomizer.draw(1);
-    history.push(item);
-    renderResult([item]);
-    renderHistory();
-    updateCounters();
-    $('actionStatus').textContent = remainingBefore === 0
-        ? `Круг завершён: все ${THEORY_BANK_SIZE} вопросов показаны, колода перемешана заново.`
-        : '';
+    renderResult(item);
+    $('drawButton').disabled = true;
+    $('drawButton').textContent = 'Вопрос вытянут';
+    $('actionStatus').textContent = 'Вопрос вытянут. Чтобы вытянуть новый, обновите страницу.';
 }
 
-function resetRandomizer() {
-    if (!randomizer) return;
-    randomizer.reset();
-    history = [];
-    $('result').replaceChildren();
-    $('resultSection').hidden = true;
-    $('historyBox').hidden = true;
-    $('historyBox').open = false;
-    renderHistory();
-    updateCounters();
-    $('actionStatus').textContent = `Круг начат заново: все ${THEORY_BANK_SIZE} вопросов снова доступны.`;
-    $('drawButton').focus();
-}
-
-$('drawButton').addEventListener('click', drawQuestions);
-$('resetButton').addEventListener('click', resetRandomizer);
+$('drawButton').addEventListener('click', drawQuestion);
 $('retryLoadButton').addEventListener('click', loadBank);
 loadBank();
