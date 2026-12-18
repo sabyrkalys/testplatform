@@ -3,11 +3,6 @@ import {
 } from './randomizer.mjs';
 
 const $ = id => document.getElementById(id);
-const BUTTON_LABELS = {
-    1: 'Вытянуть случайный вопрос',
-    2: 'Вытянуть 2 случайных вопроса',
-    3: 'Вытянуть 3 случайных вопроса'
-};
 let randomizer = null;
 let history = [];
 
@@ -21,7 +16,6 @@ function updateCounters() {
 
 function setControlsDisabled(disabled) {
     $('drawButton').disabled = disabled;
-    $('drawCount').disabled = disabled;
 }
 
 async function loadBank() {
@@ -57,9 +51,7 @@ function renderResult(items) {
         card.append(heading, text);
         result.append(card);
     }
-    $('resultTitle').textContent = items.length === 1
-        ? 'Выпавший вопрос'
-        : `Выпавшие вопросы (${items.length})`;
+    $('resultTitle').textContent = 'Выпавший вопрос';
     $('resultSection').hidden = false;
     $('resultTitle').focus();
 }
@@ -81,14 +73,13 @@ function renderHistory() {
 
 function drawQuestions() {
     if (!randomizer) return;
-    const count = Number($('drawCount').value);
     const remainingBefore = randomizer.remaining();
-    const items = randomizer.draw(count);
-    history.push(...items);
-    renderResult(items);
+    const [item] = randomizer.draw(1);
+    history.push(item);
+    renderResult([item]);
     renderHistory();
     updateCounters();
-    $('actionStatus').textContent = remainingBefore < count
+    $('actionStatus').textContent = remainingBefore === 0
         ? `Круг завершён: все ${THEORY_BANK_SIZE} вопросов показаны, колода перемешана заново.`
         : '';
 }
@@ -107,9 +98,6 @@ function resetRandomizer() {
     $('drawButton').focus();
 }
 
-$('drawCount').addEventListener('change', () => {
-    $('drawButton').textContent = BUTTON_LABELS[Number($('drawCount').value)] ?? BUTTON_LABELS[1];
-});
 $('drawButton').addEventListener('click', drawQuestions);
 $('resetButton').addEventListener('click', resetRandomizer);
 $('retryLoadButton').addEventListener('click', loadBank);
