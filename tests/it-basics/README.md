@@ -103,8 +103,7 @@ SHA-256 исходного архива:
   вытянутых вопросов и история за сеанс. Кнопка «Начать круг заново» сбрасывает
   колоду и историю. Состояние хранится до перезагрузки страницы.
 - Логика выбора вынесена в `randomizer.mjs` (`validateTheoryBank`,
-  `createTheoryRandomizer`) и проверяется тестом
-  `scripts/theory-randomizer.test.mjs`.
+  `createTheoryRandomizer`).
 
 ## Данные и реализация
 
